@@ -2,6 +2,7 @@ services:
   - type: web
     name: tablet-info
     runtime: node
+    region: singapore
     plan: free
     buildCommand: npm run build
     startCommand: npm start
