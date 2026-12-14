@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth/AuthContext.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import Home from './pages/Home.jsx';
+import Interactions from './pages/Interactions.jsx';
 import Navbar from './components/Navbar.jsx';
 
 function FullScreenLoader() {
@@ -35,6 +36,15 @@ export default function App() {
             <Protected>
               <Navbar />
               <Home />
+            </Protected>
+          }
+        />
+        <Route
+          path="/interactions"
+          element={
+            <Protected>
+              <Navbar />
+              <Interactions />
             </Protected>
           }
         />

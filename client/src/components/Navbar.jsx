@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
 
 export default function Navbar() {
@@ -8,6 +9,10 @@ export default function Navbar() {
         <span className="brand-icon">💊</span>
         <span>TabletInfo</span>
       </div>
+      <nav className="nav-links">
+        <NavLink to="/" end>Tablet search</NavLink>
+        <NavLink to="/interactions">Drug interaction</NavLink>
+      </nav>
       <div className="nav-right">
         <span className="nav-user">{user?.name}</span>
         <button className="btn btn-ghost" onClick={logout}>

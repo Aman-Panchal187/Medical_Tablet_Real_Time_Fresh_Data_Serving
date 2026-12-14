@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Sources from './Sources.jsx';
 
 function Block({ title, tone, children }) {
   return (
@@ -187,20 +188,7 @@ export default function TabletResult({ data, onRefresh, refreshing }) {
         </div>
       )}
 
-      <section className="sources">
-        <h3>Sources</h3>
-        <p>Details come from these pages. Check them before relying on anything.</p>
-        <ul className="source-list">
-          {data.sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                <span className="source-domain">{s.domain}</span>
-                <span className="source-title">{s.title}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Sources items={data.sources} />
     </div>
   );
 }
