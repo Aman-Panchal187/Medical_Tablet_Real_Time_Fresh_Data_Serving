@@ -122,6 +122,10 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-so
 .verdict-ok h2 { color: var(--accent); }
 .verdict-unknown { border-left-color: var(--muted); }
 
+.happens { padding: 2rem; }
+.happens > h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.happens > p { color: var(--text-2); }
+.happens .block { margin-top: 1.75rem; }
 .compare { padding: 2rem; }
 .compare > h3 { font-size: 1.1rem; margin-bottom: 1.25rem; }
 .compare-names, .compare-cells { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
@@ -261,7 +265,7 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-so
   .nav-links { order: 3; width: 100%; justify-content: center; }
   .pair-form { grid-template-columns: 1fr; }
   .pair-plus { text-align: center; }
-  .verdict, .compare { padding: 1.4rem; }
+  .verdict, .happens, .compare { padding: 1.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
