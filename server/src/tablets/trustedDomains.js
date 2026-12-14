@@ -1,0 +1,37 @@
+import { config } from '../config.js';
+
+// Only sources from these domains (and their subdomains) are accepted.
+// Override with TRUSTED_DOMAINS in .env (comma separated).
+const DEFAULT_TRUSTED_DOMAINS = [
+  // Official / regulatory / government
+  'medlineplus.gov',
+  'nlm.nih.gov', // includes dailymed.nlm.nih.gov
+  'fda.gov', // includes accessdata.fda.gov, open.fda.gov
+  'cdsco.gov.in',
+  'nhs.uk',
+  'medicines.org.uk', // UK electronic medicines compendium
+  'mhra.gov.uk',
+  'ema.europa.eu',
+  // Established clinical references
+  'mayoclinic.org',
+  'drugs.com',
+  'rxlist.com',
+  'go.drugbank.com',
+  'webmd.com',
+  'healthline.com',
+  // Indian pharmacy / drug information (needed for Indian brands)
+  '1mg.com',
+  'netmeds.com',
+  'pharmeasy.in',
+  'apollopharmacy.in',
+  'medplusmart.com',
+];
+
+export const TRUSTED_DOMAINS = config.trustedDomainsOverride.length
+  ? config.trustedDomainsOverride
+  : DEFAULT_TRUSTED_DOMAINS;
+
+export function isTrustedHost(hostname) {
+  const host = String(hostname || '').toLowerCase().replace(/^www\./, '');
+  return TRUSTED_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
+}
