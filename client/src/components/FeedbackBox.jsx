@@ -5,7 +5,7 @@ import { api } from '../api.js';
 const LABELS = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
 const MAX_COMMENT = 500;
 
-export default function FeedbackBox({ page }) {
+export default function FeedbackBox() {
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [comment, setComment] = useState('');
@@ -25,7 +25,7 @@ export default function FeedbackBox({ page }) {
     setSending(true);
     try {
       // The comment is optional; the star rating is not.
-      await api('/feedback', { method: 'POST', body: { page, rating, comment: comment.trim() || null } });
+      await api('/feedback', { method: 'POST', body: { rating, comment: comment.trim() || null } });
       setDone(true);
     } catch (err) {
       setError(err.message || 'Could not send your feedback. Please try again.');

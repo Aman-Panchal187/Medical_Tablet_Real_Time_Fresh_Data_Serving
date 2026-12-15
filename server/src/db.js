@@ -30,7 +30,6 @@ CREATE INDEX IF NOT EXISTS idx_refresh_tokens_user ON refresh_tokens(user_id);
 CREATE TABLE IF NOT EXISTS feedback (
   id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id    UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  page       TEXT        NOT NULL CHECK (page IN ('tablet-search', 'drug-interaction', 'food-drug-interaction')),
   rating     SMALLINT    NOT NULL CHECK (rating BETWEEN 1 AND 5),
   comment    TEXT        CHECK (comment IS NULL OR char_length(comment) <= 500),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -38,6 +37,9 @@ CREATE TABLE IF NOT EXISTS feedback (
 
 CREATE INDEX IF NOT EXISTS idx_feedback_created ON feedback(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_feedback_user ON feedback(user_id);
+
+-- Feedback no longer records which page it came from.
+ALTER TABLE feedback DROP COLUMN IF EXISTS page;
 `;
 
 export async function migrate() {

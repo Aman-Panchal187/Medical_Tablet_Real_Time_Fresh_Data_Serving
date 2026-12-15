@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import Stars from '../components/Stars.jsx';
-import { PAGE_LABELS } from '../pageLabels.js';
 
 const PAGE_SIZE = 10;
 
@@ -17,7 +16,6 @@ export function FeedbackCard({ item }) {
           {item.isMine && <span className="you-badge">You</span>}
           <span className="muted small">{dateFormat.format(new Date(item.createdAt))}</span>
         </div>
-        <span className="fb-page">{PAGE_LABELS[item.page] || item.page}</span>
       </div>
       <Stars value={item.rating} />
       {item.comment && <p className="fb-comment">{item.comment}</p>}
@@ -26,7 +24,6 @@ export function FeedbackCard({ item }) {
 }
 
 export default function Feedback() {
-  const [pageFilter, setPageFilter] = useState('');
   const [mine, setMine] = useState(false);
   const [items, setItems] = useState([]);
   const [summary, setSummary] = useState({ total: 0, average: null, hasMore: false });
@@ -38,11 +35,10 @@ export default function Feedback() {
   const fetchPage = useCallback(
     async (offset) => {
       const params = new URLSearchParams({ limit: String(PAGE_SIZE), offset: String(offset) });
-      if (pageFilter) params.set('page', pageFilter);
       if (mine) params.set('mine', 'true');
       return api(`/feedback?${params}`);
     },
-    [pageFilter, mine],
+    [mine],
   );
 
   // Reload from the start whenever a filter changes.
@@ -76,8 +72,6 @@ export default function Feedback() {
     }
   }
 
-  const filters = [['', 'All pages'], ...Object.entries(PAGE_LABELS)];
-
   return (
     <main className="container">
       <section className="search-hero">
@@ -86,18 +80,6 @@ export default function Feedback() {
       </section>
 
       <div className="fb-toolbar">
-        <div className="fb-filters" role="group" aria-label="Filter by page">
-          {filters.map(([value, label]) => (
-            <button
-              key={value || 'all'}
-              type="button"
-              className={pageFilter === value ? 'filter-chip active' : 'filter-chip'}
-              onClick={() => setPageFilter(value)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
         <label className="toggle">
           <input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} />
           <span>Only my feedback</span>

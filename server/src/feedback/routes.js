@@ -4,8 +4,6 @@ import { z } from 'zod';
 import { pool } from '../db.js';
 import { requireAuth } from '../auth/middleware.js';
 
-export const FEEDBACK_PAGES = ['tablet-search', 'drug-interaction', 'food-drug-interaction'];
-
 const router = Router();
 router.use(requireAuth);
 
@@ -21,7 +19,6 @@ const createLimiter = rateLimit({
 });
 
 const createSchema = z.object({
-  page: z.enum(FEEDBACK_PAGES, { error: 'Unknown page' }),
   rating: z
     .number({ error: 'Please choose a star rating before submitting' })
     .int('Please choose a star rating before submitting')
@@ -37,7 +34,6 @@ const createSchema = z.object({
 });
 
 const listSchema = z.object({
-  page: z.enum(FEEDBACK_PAGES).optional(),
   mine: z
     .enum(['true', 'false'])
     .optional()
@@ -52,12 +48,12 @@ router.post('/', createLimiter, async (req, res) => {
   const parsed = createSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: firstError(parsed.error) });
 
-  const { page, rating, comment } = parsed.data;
+  const { rating, comment } = parsed.data;
   const { rows } = await pool.query(
-    `INSERT INTO feedback (user_id, page, rating, comment)
-     VALUES ($1, $2, $3, $4)
-     RETURNING id, page, rating, comment, created_at`,
-    [req.user.id, page, rating, comment],
+    `INSERT INTO feedback (user_id, rating, comment)
+     VALUES ($1, $2, $3)
+     RETURNING id, rating, comment, created_at`,
+    [req.user.id, rating, comment],
   );
   res.status(201).json({ feedback: rows[0] });
 });
@@ -66,18 +62,18 @@ router.get('/', async (req, res) => {
   const parsed = listSchema.safeParse(req.query);
   if (!parsed.success) return res.status(400).json({ error: firstError(parsed.error) });
 
-  const { page = null, mine, limit, offset } = parsed.data;
-  const filter = 'WHERE ($2::text IS NULL OR f.page = $2) AND ($3::boolean = false OR f.user_id = $1)';
-  const filterArgs = [req.user.id, page, mine];
+  const { mine, limit, offset } = parsed.data;
+  const filter = 'WHERE ($2::boolean = false OR f.user_id = $1)';
+  const filterArgs = [req.user.id, mine];
 
   const [list, stats] = await Promise.all([
     pool.query(
-      `SELECT f.id, f.page, f.rating, f.comment, f.created_at, u.name AS user_name,
+      `SELECT f.id, f.rating, f.comment, f.created_at, u.name AS user_name,
               (f.user_id = $1) AS is_mine
        FROM feedback f JOIN users u ON u.id = f.user_id
        ${filter}
        ORDER BY f.created_at DESC, f.id DESC
-       LIMIT $4 OFFSET $5`,
+       LIMIT $3 OFFSET $4`,
       [...filterArgs, limit, offset],
     ),
     pool.query(
@@ -91,7 +87,6 @@ router.get('/', async (req, res) => {
   res.json({
     items: list.rows.map((r) => ({
       id: r.id,
-      page: r.page,
       rating: r.rating,
       comment: r.comment,
       createdAt: r.created_at,

@@ -98,7 +98,7 @@ export default function FoodInteractions() {
 
       {data && <FoodInteractionResult data={data} onRefresh={() => check(...searched, true)} refreshing={loading} />}
 
-      <FeedbackBox page="food-drug-interaction" />
+      <FeedbackBox />
 
       <footer className="disclaimer">
         ⚕️ For information only. This is not medical advice. If you feel unwell after taking a

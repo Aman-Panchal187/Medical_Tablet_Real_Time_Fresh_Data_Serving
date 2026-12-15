@@ -96,7 +96,7 @@ export default function Interactions() {
 
       {data && <InteractionResult data={data} onRefresh={() => check(...searched, true)} refreshing={loading} />}
 
-      <FeedbackBox page="drug-interaction" />
+      <FeedbackBox />
 
       <footer className="disclaimer">
         ⚕️ For information only. This is not medical advice. Always ask a doctor or pharmacist

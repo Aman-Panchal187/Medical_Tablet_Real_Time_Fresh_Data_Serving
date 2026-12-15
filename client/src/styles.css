@@ -168,14 +168,7 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent
 .stars-static .star { color: #3a4252; }
 .stars-static .star.on { color: #f5c04a; }
 
-.fb-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
-.fb-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.filter-chip {
-  font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; color: var(--text-2); background: transparent;
-  border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 1rem; transition: border-color .15s, color .15s;
-}
-.filter-chip:hover { border-color: var(--accent); color: var(--text); }
-.filter-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.fb-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
 .toggle { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; color: var(--text-2); cursor: pointer; }
 .toggle input { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); }
 
@@ -191,7 +184,6 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent
 }
 .fb-who { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; flex: 1; min-width: 0; }
 .you-badge { font-size: 0.72rem; font-weight: 700; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 0.05rem 0.55rem; }
-.fb-page { font-size: 0.78rem; color: var(--muted); background: var(--surface-2); border-radius: 8px; padding: 0.2rem 0.65rem; white-space: nowrap; }
 .fb-comment { color: var(--text-2); overflow-wrap: anywhere; white-space: pre-wrap; }
 .center-inline { display: flex; justify-content: center; margin: 2rem 0; }
 
@@ -330,8 +322,7 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent
   .pair-plus { text-align: center; }
   .verdict, .happens, .compare { padding: 1.4rem; }
   .feedback-box { padding: 1.4rem; }
-  .fb-page { display: none; }
-  .star-btn { font-size: 1.8rem; }
+    .star-btn { font-size: 1.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -92,7 +92,7 @@ export default function Home() {
 
       {data && <TabletResult key={data.query} data={data} onRefresh={() => search(searched, true)} refreshing={loading} />}
 
-      <FeedbackBox page="tablet-search" />
+      <FeedbackBox />
 
       <footer className="disclaimer">
         ⚕️ For information only. This is not medical advice. Always consult a doctor or pharmacist
