@@ -3,6 +3,8 @@ import { useAuth } from './auth/AuthContext.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import Home from './pages/Home.jsx';
 import Interactions from './pages/Interactions.jsx';
+import FoodInteractions from './pages/FoodInteractions.jsx';
+import Feedback from './pages/Feedback.jsx';
 import Navbar from './components/Navbar.jsx';
 
 function FullScreenLoader() {
@@ -45,6 +47,24 @@ export default function App() {
             <Protected>
               <Navbar />
               <Interactions />
+            </Protected>
+          }
+        />
+        <Route
+          path="/food-interactions"
+          element={
+            <Protected>
+              <Navbar />
+              <FoodInteractions />
+            </Protected>
+          }
+        />
+        <Route
+          path="/feedback"
+          element={
+            <Protected>
+              <Navbar />
+              <Feedback />
             </Protected>
           }
         />

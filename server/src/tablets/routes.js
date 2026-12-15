@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { config } from '../config.js';
 import { requireAuth } from '../auth/middleware.js';
 import { cacheStats, getOrFetch, normalizeKey } from './cache.js';
-import { LookupError, checkInteraction, lookupTablet } from './gemini.js';
+import { LookupError, checkFoodInteraction, checkInteraction, lookupTablet } from './gemini.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -80,6 +80,36 @@ router.get('/interaction', searchLimiter, async (req, res) => {
 
   try {
     const result = await getOrFetch(key, () => checkInteraction(drugA, drugB), { refresh });
+    return res.json({
+      ...result.data,
+      meta: {
+        cached: result.cached,
+        fetchedAt: result.fetchedAt,
+        expiresAt: result.expiresAt,
+      },
+    });
+  } catch (err) {
+    if (err instanceof LookupError) {
+      return res.status(err.status).json({ error: err.message });
+    }
+    throw err;
+  }
+});
+
+const foodSchema = z.object({ drug: drugName, food: drugName, refresh: refreshFlag });
+
+router.get('/food-interaction', searchLimiter, async (req, res) => {
+  const parsed = foodSchema.safeParse(req.query);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid input' });
+  }
+
+  const { drug, food, refresh } = parsed.data;
+  // Here the order matters (medicine first, then food).
+  const key = `food:${normalizeKey(drug)}|${normalizeKey(food)}`;
+
+  try {
+    const result = await getOrFetch(key, () => checkFoodInteraction(drug, food), { refresh });
     return res.json({
       ...result.data,
       meta: {

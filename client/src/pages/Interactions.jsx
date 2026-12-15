@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { api } from '../api.js';
+import FeedbackBox from '../components/FeedbackBox.jsx';
 import InteractionResult from '../components/InteractionResult.jsx';
 import LoadingAnimation from '../components/LoadingAnimation.jsx';
 
@@ -94,6 +95,8 @@ export default function Interactions() {
       {loading && data && <div className="refresh-bar">Refreshing live data…</div>}
 
       {data && <InteractionResult data={data} onRefresh={() => check(...searched, true)} refreshing={loading} />}
+
+      <FeedbackBox page="drug-interaction" />
 
       <footer className="disclaimer">
         ⚕️ For information only. This is not medical advice. Always ask a doctor or pharmacist

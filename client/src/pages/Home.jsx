@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { api } from '../api.js';
 import LoadingAnimation from '../components/LoadingAnimation.jsx';
+import FeedbackBox from '../components/FeedbackBox.jsx';
 import TabletResult from '../components/TabletResult.jsx';
 
 const EXAMPLES = ['Dolo 650', 'Crocin', 'Augmentin 625', 'Ibuprofen', 'Pantoprazole'];
@@ -89,7 +90,9 @@ export default function Home() {
       {loading && !data && <LoadingAnimation name={searched} />}
       {loading && data && <div className="refresh-bar">Refreshing live data…</div>}
 
-      {data && <TabletResult key={data.query} data={data}onRefresh={() => search(searched, true)} refreshing={loading} />}
+      {data && <TabletResult key={data.query} data={data} onRefresh={() => search(searched, true)} refreshing={loading} />}
+
+      <FeedbackBox page="tablet-search" />
 
       <footer className="disclaimer">
         ⚕️ For information only. This is not medical advice. Always consult a doctor or pharmacist

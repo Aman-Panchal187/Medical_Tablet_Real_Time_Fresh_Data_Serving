@@ -12,6 +12,8 @@ export default function Navbar() {
       <nav className="nav-links">
         <NavLink to="/" end>Tablet search</NavLink>
         <NavLink to="/interactions">Drug interaction</NavLink>
+        <NavLink to="/food-interactions">Food + drug</NavLink>
+        <NavLink to="/feedback">Feedback</NavLink>
       </nav>
       <div className="nav-right">
         <span className="nav-user">{user?.name}</span>

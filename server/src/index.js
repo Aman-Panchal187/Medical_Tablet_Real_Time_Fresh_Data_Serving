@@ -8,6 +8,7 @@ import { config } from './config.js';
 import { migrate, pool } from './db.js';
 import authRoutes from './auth/routes.js';
 import tabletRoutes from './tablets/routes.js';
+import feedbackRoutes from './feedback/routes.js';
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.get('/api/health', async (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/tablets', tabletRoutes);
+app.use('/api/feedback', feedbackRoutes);
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
