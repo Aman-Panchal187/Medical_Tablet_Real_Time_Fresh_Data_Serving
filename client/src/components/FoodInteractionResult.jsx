@@ -1,4 +1,5 @@
 import Sources from './Sources.jsx';
+import SeverityBadge from './SeverityBadge.jsx';
 
 // "No interaction reported" is deliberately not worded or coloured as "safe".
 const VERDICTS = {
@@ -76,6 +77,7 @@ export default function FoodInteractionResult({ data, onRefresh, refreshing }) {
           </div>
           {refresh}
         </div>
+        <SeverityBadge severity={x.severity} />
         {x.summary && <p className="verdict-summary">{x.summary}</p>}
         <p className="verdict-hint">{verdict.hint}</p>
       </div>

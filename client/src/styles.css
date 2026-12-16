@@ -328,3 +328,21 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Severity badge */
+.severity {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-top: 1rem; padding: 0.35rem 0.8rem; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 600; border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+.severity-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--muted); }
+.severity-danger { color: var(--danger); border-color: var(--danger); }
+.severity-danger .severity-dot { background: var(--danger); }
+.severity-warn { color: var(--warn); border-color: var(--warn); }
+.severity-warn .severity-dot { background: var(--warn); }
+.severity-low { color: #8fd3b6; border-color: #8fd3b6; }
+.severity-low .severity-dot { background: #8fd3b6; }
+.severity-ok { color: var(--accent); border-color: var(--accent); }
+.severity-ok .severity-dot { background: var(--accent); }
+.severity-unknown { color: var(--muted); }

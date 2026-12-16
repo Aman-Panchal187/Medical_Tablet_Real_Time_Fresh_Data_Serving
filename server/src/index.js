@@ -25,7 +25,7 @@ app.get('/api/health', async (_req, res) => {
     await pool.query('SELECT 1');
     res.json({
       status: 'ok',
-      geminiConfigured: Boolean(config.geminiApiKey),
+      aiConfigured: Boolean(config.groqApiKey),
       searchConfigured: Boolean(config.tavilyApiKey),
     });
   } catch {
@@ -60,8 +60,8 @@ try {
   await migrate();
   app.listen(config.port, () => {
     console.log(`API listening on http://localhost:${config.port}`);
-    if (!config.geminiApiKey) {
-      console.warn('WARNING: GEMINI_API_KEY is not set - tablet search will return an error.');
+    if (!config.groqApiKey) {
+      console.warn('WARNING: GROQ_API_KEY is not set - tablet search will return an error.');
     }
   });
 } catch (err) {

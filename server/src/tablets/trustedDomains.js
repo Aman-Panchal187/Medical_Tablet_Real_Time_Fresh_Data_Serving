@@ -12,6 +12,16 @@ const DEFAULT_TRUSTED_DOMAINS = [
   'medicines.org.uk', // UK electronic medicines compendium
   'mhra.gov.uk',
   'ema.europa.eu',
+  'nih.gov', // NIH, includes ncbi.nlm.nih.gov, pubchem and ods.od.nih.gov
+  'cdc.gov',
+  'who.int',
+  'canada.ca', // Health Canada drug product database
+  'tga.gov.au',
+  'hpra.ie',
+  'nhsinform.scot',
+  'ipc.gov.in', // Indian Pharmacopoeia Commission
+  'nhp.gov.in', // National Health Portal, India
+  'mohfw.gov.in',
   // Established clinical references
   'mayoclinic.org',
   'drugs.com',
@@ -19,12 +29,29 @@ const DEFAULT_TRUSTED_DOMAINS = [
   'go.drugbank.com',
   'webmd.com',
   'healthline.com',
+  'medscape.com',
+  'merckmanuals.com',
+  'msdmanuals.com',
+  'clevelandclinic.org',
+  'hopkinsmedicine.org',
+  'health.harvard.edu',
+  'medicalnewstoday.com',
+  'emedicinehealth.com',
+  'verywellhealth.com',
+  'patient.info',
+  'goodrx.com',
   // Indian pharmacy / drug information (needed for Indian brands)
   '1mg.com',
   'netmeds.com',
   'pharmeasy.in',
   'apollopharmacy.in',
   'medplusmart.com',
+  'practo.com',
+  'medindia.net',
+  'truemeds.in',
+  'lybrate.com',
+  'myupchar.com',
+  'drugsupdate.com',
 ];
 
 export const TRUSTED_DOMAINS = config.trustedDomainsOverride.length

@@ -1,4 +1,5 @@
 import Sources from './Sources.jsx';
+import SeverityBadge from './SeverityBadge.jsx';
 
 // "No interaction reported" is deliberately not worded or coloured as "safe".
 const VERDICTS = {
@@ -88,6 +89,7 @@ export default function InteractionResult({ data, onRefresh, refreshing }) {
   const x = data.interaction;
   const verdict = VERDICTS[x.verdict] || VERDICTS.unclear;
   const [a, b] = x.drugs;
+  const taken = x.already_taken;
 
   return (
     <div className="result">
@@ -99,6 +101,7 @@ export default function InteractionResult({ data, onRefresh, refreshing }) {
           </div>
           {refresh}
         </div>
+        <SeverityBadge severity={x.severity} />
         {x.summary && <p className="verdict-summary">{x.summary}</p>}
         <p className="verdict-hint">{verdict.hint}</p>
       </div>
@@ -117,6 +120,27 @@ export default function InteractionResult({ data, onRefresh, refreshing }) {
         <ListBlock title="Symptoms to watch for" items={x.symptoms_to_watch} />
         <ListBlock title="Advice" items={x.advice} />
       </div>
+
+      {taken && (
+        <div className={`panel happens ${taken.needs_recovery ? 'recovery' : 'recovery-none'}`}>
+          <h3>What if you have already taken both?</h3>
+          {taken.needs_recovery ? (
+            <>
+              <ListBlock title="What to do" items={taken.steps} />
+              <section className="block block-danger">
+                {taken.seek_help_if.length > 0 && <h3>Get medical help if</h3>}
+                <ul className="rows">
+                  {taken.seek_help_if.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            </>
+          ) : (
+            <p>{taken.message}</p>
+          )}
+        </div>
+      )}
 
       <div className="panel compare">
         <h3>Comparison</h3>

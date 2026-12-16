@@ -23,11 +23,12 @@ export const config = {
   accessTtlSeconds: num('ACCESS_TOKEN_TTL_SECONDS', 15 * 60), // 15 min
   refreshTtlSeconds: num('REFRESH_TOKEN_TTL_SECONDS', 7 * 24 * 60 * 60), // 7 days
 
-  geminiApiKey: process.env.GEMINI_API_KEY || '',
-  geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+  groqApiKey: process.env.GROQ_API_KEY || '',
+  groqModel: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
   tavilyApiKey: process.env.TAVILY_API_KEY || '',
 
-  cacheTtlSeconds: num('CACHE_TTL_SECONDS', 6 * 60 * 60), // 6 hours
+  // 0 = results never expire; the in-memory cache only clears when the server restarts.
+  cacheTtlSeconds: Number.isFinite(Number(process.env.CACHE_TTL_SECONDS)) && process.env.CACHE_TTL_SECONDS !== undefined && process.env.CACHE_TTL_SECONDS !== '' ? Number(process.env.CACHE_TTL_SECONDS) : 0,
   notFoundCacheTtlSeconds: num('NOT_FOUND_CACHE_TTL_SECONDS', 10 * 60),
   searchRateLimitPerMinute: num('SEARCH_RATE_LIMIT_PER_MINUTE', 8),
 

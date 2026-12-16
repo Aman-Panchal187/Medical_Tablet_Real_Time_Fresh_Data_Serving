@@ -1,7 +1,7 @@
 import NodeCache from 'node-cache';
 import { config } from '../config.js';
 
-// In-memory cache: avoids repeat Gemini/search calls for the same tablet.
+// In-memory cache: avoids repeat AI/search calls. Entries never expire (TTL 0) and vanish only on restart.
 const cache = new NodeCache({
   stdTTL: config.cacheTtlSeconds,
   checkperiod: 120,

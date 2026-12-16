@@ -4,12 +4,12 @@ import { z } from 'zod';
 import { config } from '../config.js';
 import { requireAuth } from '../auth/middleware.js';
 import { cacheStats, getOrFetch, normalizeKey } from './cache.js';
-import { LookupError, checkFoodInteraction, checkInteraction, lookupTablet } from './gemini.js';
+import { LookupError, checkFoodInteraction, checkInteraction, lookupTablet } from './lookup.js';
 
 const router = Router();
 router.use(requireAuth);
 
-// Per-user limit protects the free Gemini quota.
+// Per-user limit protects the free AI quota.
 const searchLimiter = rateLimit({
   windowMs: 60 * 1000,
   limit: config.searchRateLimitPerMinute,

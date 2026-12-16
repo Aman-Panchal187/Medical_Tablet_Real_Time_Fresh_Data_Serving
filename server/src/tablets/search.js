@@ -16,7 +16,7 @@ const MAX_CHARS_PER_PAGE = 8000;
  * include_domains) and returns the page text. Results are verified again
  * here so nothing outside the allow-list can ever reach the LLM.
  */
-export async function searchTrustedPages(query) {
+export async function searchTrustedPages(query, { maxResults = MAX_RESULTS, maxChars = MAX_CHARS_PER_PAGE } = {}) {
   if (!config.tavilyApiKey) {
     throw new SearchError(
       'TAVILY_API_KEY is not configured on the server. Add it to server/.env and restart.',
@@ -35,7 +35,7 @@ export async function searchTrustedPages(query) {
       body: JSON.stringify({
         query,
         search_depth: 'basic',
-        max_results: MAX_RESULTS,
+        max_results: maxResults,
         include_domains: TRUSTED_DOMAINS,
         include_raw_content: true,
         include_answer: false,
@@ -75,7 +75,7 @@ export async function searchTrustedPages(query) {
       title: r.title || host,
       url: r.url,
       domain: host.replace(/^www\./, ''),
-      text: text.slice(0, MAX_CHARS_PER_PAGE),
+      text: text.slice(0, maxChars),
     });
   }
   return { pages, query: data.query || query };
